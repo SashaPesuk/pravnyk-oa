@@ -8,9 +8,7 @@
 
 ## Як почати
 
-У Claude відкрийте розділ плагінів, натисніть Add → Add marketplace і вставте https://github.com/SashaPesuk/pravnyk-oa. У Claude Code: `/plugin install pravnyk-oa --marketplace SashaPesuk/pravnyk-oa`.
-
-Далі пишіть звичайними словами. Перший запит для знайомства: «Я на 2 курсі права, що ти вмієш?»
+Після додавання плагіна пишіть звичайними словами. Перший запит для знайомства: «Я на 2 курсі права, що ти вмієш?»
 
 | Навичка | Коли | Приклад запиту |
 |---|---|---|
@@ -49,19 +47,19 @@
 
 ## Що всередині
 
-Лише текстові інструкції для Claude у форматі Markdown. Програм, хуків, серверів, фонових процесів і збору статистики немає.
+Лише текстові інструкції для Claude. Програм і збору статистики немає.
 
-*Contents: Markdown instructions only. No scripts, hooks, MCP servers or telemetry.*
+*Contents: text instructions only. The plugin contains no programs and collects no statistics.*
 
 ## Ваші дані
 
 Плагін зберігає два файли у вашій папці «Навчання»: `semestr.md` і `kartky.json`. Без підключеної папки їх треба прикріплювати до чату. Розробник плагіна не отримує жодних даних.
 
-**Що виходить за межі Claude:** лише одне. Коли ви просите створити Kahoot, запитання й відповіді вікторини надсилаються до вашого акаунта Kahoot через конектор, який ви підключили самі. Без вашого прохання цього не стається.
+**Що виходить за межі Claude:** лише одне. Коли ви просите створити Kahoot, запитання й відповіді вікторини надсилаються до вашого акаунта Kahoot через з'єднання, яке ви налаштували самі. Без вашого прохання цього не стається.
 
-*Data leaving Claude: only when the user asks for a Kahoot quiz, its questions and answers go to the user's own Kahoot account through the Kahoot connector they have connected. Files with study notes, flashcards and names the user provides stay in the user's own folder. The developer receives nothing.*
+*Data leaving Claude: only when the user asks for a Kahoot quiz, its questions and answers go to the user's own Kahoot account using the connection the user has set up. Files with study notes, flashcards and names the user provides stay in the user's own folder. The developer receives nothing.*
 
- У Moodle він лише читає, а пароль вводите ви. Не завантажуйте чужих персональних даних і матеріалів слідства.
+У Moodle плагін лише читає, а входите туди ви самі. Не додавайте до чату чужих персональних даних і матеріалів слідства.
 
 ## Межі
 
