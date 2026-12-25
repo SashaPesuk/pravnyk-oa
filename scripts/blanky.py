@@ -15,16 +15,33 @@ config.json (чого немає, лишається лінією з бланк�
 Дві бази практики: запусти двічі для щоденника й характеристики; на титулі вкажи обидві бази.
 """
 import copy
+import io
 import json
 import os
 import re
 import sys
+import zipfile
 
 import docx
 from docx.oxml.ns import qn
 from docx.shared import Pt
 
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "ostrozka")
+
+
+def form(name):
+    """Бланк зберігається як розпакований .docx (звичайний XML); тут він збирається в пам'яті."""
+    root, buf = os.path.join(HERE, name), io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        z.write(os.path.join(root, "[Content_Types].xml"), "[Content_Types].xml")
+        for folder, _, files in os.walk(root):
+            for f in sorted(files):
+                path = os.path.join(folder, f)
+                rel = os.path.relpath(path, root).replace(os.sep, "/")
+                if rel != "[Content_Types].xml":
+                    z.write(path, rel)
+    buf.seek(0)
+    return docx.Document(buf)
 
 
 def put(p, pattern, value):
@@ -65,7 +82,7 @@ def cell(c, text):
 
 
 def title(c):
-    d = docx.Document(os.path.join(HERE, "tytul-zvitu.docx"))
+    d = form("tytul-zvitu")
     put(at(d, "Кафедра"), r".+", c.get("department"))
     put(at(d, "ПРО ПРОХОДЖЕННЯ"), r"ВИРОБНИЧОЇ ПРАКТИКИ", c.get("practice", "").upper())
     year = at(d, "4 року")
@@ -83,7 +100,7 @@ def title(c):
 
 
 def diary(c):
-    d = docx.Document(os.path.join(HERE, "shchodennyk.docx"))
+    d = form("shchodennyk")
     put(at(d, "проходження виробничої"), r"виробничої практики", c.get("practice"))
     put(at(d, "(ПРІЗВИЩЕ", -1), r"_+", c.get("student"))
     put(at(d, "База"), r"_+", c.get("base"))
@@ -115,7 +132,7 @@ def diary(c):
 
 
 def characteristic(c):
-    d = docx.Document(os.path.join(HERE, "kharakterystyka.docx"))
+    d = form("kharakterystyka")
     name = at(d, "власне", -1)
     put(name, r"_+", c.get("student"))
     if c.get("student"):
