@@ -55,7 +55,13 @@
 
 ## Ваші дані
 
-Плагін зберігає два файли у вашій папці «Навчання»: `semestr.md` і `kartky.json`. Без підключеної папки їх треба прикріплювати до чату. Сам плагін нічого нікуди не надсилає. У Moodle він лише читає, а пароль вводите ви. Не завантажуйте чужих персональних даних і матеріалів слідства.
+Плагін зберігає два файли у вашій папці «Навчання»: `semestr.md` і `kartky.json`. Без підключеної папки їх треба прикріплювати до чату. Розробник плагіна не отримує жодних даних.
+
+**Що виходить за межі Claude:** лише одне. Коли ви просите створити Kahoot, запитання й відповіді вікторини надсилаються до вашого акаунта Kahoot через конектор, який ви підключили самі. Без вашого прохання цього не стається.
+
+*Data leaving Claude: only when the user asks for a Kahoot quiz, its questions and answers go to the user's own Kahoot account through the Kahoot connector they have connected. Files with study notes, flashcards and names the user provides stay in the user's own folder. The developer receives nothing.*
+
+ У Moodle він лише читає, а пароль вводите ви. Не завантажуйте чужих персональних даних і матеріалів слідства.
 
 ## Межі
 
