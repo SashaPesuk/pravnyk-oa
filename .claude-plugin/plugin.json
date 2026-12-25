@@ -1,6 +1,6 @@
 {
   "name": "pravnyk-oa",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "description": "Правник ОА. Для студентів права, насамперед Острозької академії: повні конспекти, казуси, процесуальні документи, практика, курсові й наукові роботи, перевірка посилань, тести й Kahoot, картки, симуляції, ЄФВВ щодня, огляд змін у праві",
   "author": {
     "name": "Арсеній Карпук"
@@ -17,5 +17,6 @@
   ],
   "displayName": "Правник ОА",
   "homepage": "https://github.com/SashaPesuk/pravnyk-oa",
-  "repository": "https://github.com/SashaPesuk/pravnyk-oa"
+  "repository": "https://github.com/SashaPesuk/pravnyk-oa",
+  "privacyPolicyUrl": "https://github.com/SashaPesuk/pravnyk-oa/blob/main/PRIVACY.md"
 }
